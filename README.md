@@ -41,6 +41,10 @@ Note: prior to v0.11.4 there was no dedicated BOM and `peppol-shared-ui-parent-p
 
 # News and Noteworthy
 
+v0.11.5 - work in progress
+* Requires at least ph-commons 12.9.2
+* Added the new class `CPeppolSharedUiVersion` in `peppol-ui-types` with the constants `BUILD_VERSION` and `BUILD_TIMESTAMP`, read from the build-time generated `peppol-shared-ui-version.properties`
+
 v0.11.4 - 2026-11-15
 * Added the new module `peppol-shared-ui-bom` as a Maven BOM (Bill of Materials) for all peppol-shared-ui artifacts.
   Use it instead of `peppol-shared-ui-parent-pom` when importing the managed versions

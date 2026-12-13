@@ -35,6 +35,10 @@ Modules listed in dependency order (each depends on those above it):
 
 In addition, **peppol-shared-ui-bom** is a Bill of Materials (BOM) with the managed versions of all the modules above. It uses `com.helger:parent-pom` as its parent (not this project's parent POM), so every new module must be added to it manually.
 
+## Runtime version
+
+The library version is available at runtime via `com.helger.peppol.ui.types.CPeppolSharedUiVersion.BUILD_VERSION` (and `BUILD_TIMESTAMP`), read via `BuildVersionInfo` (ph-commons 12.9.2+) from `peppol-ui-types/src/main/resources/peppol-shared-ui-version.properties`, which Maven filters (`${project.version}`, `${maven.build.timestamp}`). The `peppol-ui-types` POM filters `*.properties` resources only - do not add other `.properties` files there containing `${...}` that must stay literal.
+
 ## Key Dependencies
 
 - **ph-oton** (photon) — Proprietary web UI framework (Bootstrap 4 variant)
