@@ -47,11 +47,11 @@ public class SMPQueryParams
 {
   private static final Logger LOGGER = LoggerFactory.getLogger (SMPQueryParams.class);
 
-  private @NonNull final ISMLInfo m_aSMLInfo;
-  private @NonNull final ESMPAPIType m_eSMPAPIType;
-  private @NonNull final IIdentifierFactory m_aIF;
-  private @NonNull ISMPURLProvider m_aSMPURLProvider;
-  private @Nullable final EPeppolNetwork m_ePeppolNetwork;
+  private final ISMLInfo m_aSMLInfo;
+  private final ESMPAPIType m_eSMPAPIType;
+  private final IIdentifierFactory m_aIF;
+  private ISMPURLProvider m_aSMPURLProvider;
+  private final EPeppolNetwork m_ePeppolNetwork;
   private IParticipantIdentifier m_aParticipantID;
   private URI m_aSMPHostURI;
   private boolean m_bTrustAllCerts = false;
