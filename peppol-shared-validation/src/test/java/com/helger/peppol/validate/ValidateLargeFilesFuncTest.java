@@ -30,9 +30,9 @@ import com.helger.base.timing.StopWatch;
 import com.helger.diver.api.coord.DVRCoordinate;
 import com.helger.io.resource.ClassPathResource;
 import com.helger.io.resource.IReadableResource;
+import com.helger.phive.api.execute.ValidationContext;
 import com.helger.phive.api.execute.ValidationExecutionManager;
 import com.helger.phive.api.executorset.IValidationExecutorSet;
-import com.helger.phive.api.validity.IValidityDeterminator;
 import com.helger.phive.xml.source.IValidationSourceXML;
 import com.helger.phive.xml.source.ValidationSourceXML;
 
@@ -50,19 +50,17 @@ public final class ValidateLargeFilesFuncTest
     // Start validating #1
     final StopWatch aSW = StopWatch.createdStarted ();
     LOGGER.info ("Start validating");
-    var aVRL = ValidationExecutionManager.executeValidation (IValidityDeterminator.createDefault (),
-                                                             aVES,
+    var aVRL = ValidationExecutionManager.executeValidation (aVES,
                                                              ValidationSourceXML.create (aRes),
-                                                             Locale.US);
+                                                             ValidationContext.createDefault (Locale.US));
     aSW.stop ();
     LOGGER.info ("End validating after " + aSW.getDuration ());
     // Validation #2
     aSW.restart ();
     LOGGER.info ("Start validating2");
-    aVRL = ValidationExecutionManager.executeValidation (IValidityDeterminator.createDefault (),
-                                                         aVES,
+    aVRL = ValidationExecutionManager.executeValidation (aVES,
                                                          ValidationSourceXML.create (aRes),
-                                                         Locale.US);
+                                                         ValidationContext.createDefault (Locale.US));
     aSW.stop ();
     LOGGER.info ("End validating 2after " + aSW.getDuration ());
 
