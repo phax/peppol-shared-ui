@@ -44,6 +44,10 @@ Note: prior to v0.11.4 there was no dedicated BOM and `peppol-shared-ui-parent-p
 v0.11.5 - work in progress
 * Requires at least ph-commons 12.9.2
 * Added the new class `CPeppolSharedUiVersion` in `peppol-ui-types` with the constants `BUILD_VERSION` and `BUILD_TIMESTAMP`, read from the build-time generated `peppol-shared-ui-version.properties`
+* Replaced the unmaintained `ratelimitj-inmemory` (and its transitive dependencies `reactor-core`, `reactive-streams` and `expiringmap`) with the new own class `SlidingWindowRateLimiter` (interface `IRateLimiter`) in `peppol-shared-api`. See [issue #3](https://github.com/phax/peppol-shared-ui/issues/3)
+  * The limiting is now a real sliding window - previously the window was fixed, so up to twice the limit could pass at a window border
+  * The configured REST API limit duration may now be 1 second (previously at least 2 seconds were needed)
+  * Incompatible: the type of `AbstractAPIExecutor.m_aRequestRateLimiter` changed to `IRateLimiter`. Projects using `ratelimitj` classes transitively need to add the dependency themselves or migrate
 
 v0.11.4 - 2026-11-15
 * Added the new module `peppol-shared-ui-bom` as a Maven BOM (Bill of Materials) for all peppol-shared-ui artifacts.

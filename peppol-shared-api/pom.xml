@@ -55,11 +55,6 @@
 
   <dependencies>
     <dependency>
-      <groupId>es.moki.ratelimitj</groupId>
-      <artifactId>ratelimitj-inmemory</artifactId>
-    </dependency>
-
-    <dependency>
       <groupId>com.helger.commons</groupId>
       <artifactId>ph-config</artifactId>
     </dependency>

@@ -46,7 +46,6 @@ The library version is available at runtime via `com.helger.peppol.ui.types.CPep
 - **phase4** — AS4 message exchange (used by peppol-shared-as4)
 - **phive-rules** — Validation rules engine (used by peppol-shared-validation)
 - **ph-commons** — Foundation library (collections, XML, IO, etc.)
-- **ratelimitj** — In-memory rate limiting for API endpoints
 
 ## Package Structure
 
@@ -54,6 +53,7 @@ All source is under `com.helger.peppol`:
 - `ui.types` — Core types (peppol-ui-types)
 - `ui` — UI components (peppol-ui)
 - `api` — REST API layer (peppol-shared-api)
+- `api.ratelimit` — Own in-memory, per-key sliding window rate limiter (`SlidingWindowRateLimiter`). It only depends on ph-commons on purpose, because it may move to ph-commons later
 - `sharedui` — Shared pages and UI (peppol-shared-ui)
 - `as4` — AS4 pages (peppol-shared-as4)
 - `validate` — Validation (peppol-shared-validation)

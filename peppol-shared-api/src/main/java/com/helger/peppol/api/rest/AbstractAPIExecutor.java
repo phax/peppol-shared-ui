@@ -33,14 +33,13 @@ import com.helger.http.CHttpHeader;
 import com.helger.httpclient.HttpClientSettings;
 import com.helger.json.serialize.JsonWriterSettings;
 import com.helger.peppol.api.config.PeppolSharedAPIConfig;
+import com.helger.peppol.api.ratelimit.IRateLimiter;
+import com.helger.peppol.api.ratelimit.SlidingWindowRateLimiter;
 import com.helger.photon.api.IAPIDescriptor;
 import com.helger.photon.api.IAPIExecutor;
 import com.helger.photon.app.PhotonUnifiedResponse;
 import com.helger.servlet.response.UnifiedResponse;
 import com.helger.web.scope.IRequestWebScopeWithoutResponse;
-
-import es.moki.ratelimitj.core.limiter.request.RequestLimitRule;
-import es.moki.ratelimitj.inmemory.request.InMemorySlidingWindowRequestRateLimiter;
 
 public abstract class AbstractAPIExecutor implements IAPIExecutor
 {
@@ -51,7 +50,7 @@ public abstract class AbstractAPIExecutor implements IAPIExecutor
 
   protected final Consumer <? super HttpClientSettings> m_aHCSModifier;
   protected boolean m_bRateLimitEnabled = false;
-  protected InMemorySlidingWindowRequestRateLimiter m_aRequestRateLimiter = null;
+  protected IRateLimiter m_aRequestRateLimiter = null;
 
   /**
    * @param sUserAgent
@@ -72,12 +71,10 @@ public abstract class AbstractAPIExecutor implements IAPIExecutor
 
       final long nDurationSecs = PeppolSharedAPIConfig.getRestAPILimitDurationSeconds ();
       final long nRequestsInDuration = PeppolSharedAPIConfig.getRestAPILimitRequestsInDuration ();
-      if (nDurationSecs >= 2 && nRequestsInDuration > 0)
+      if (nDurationSecs > 0 && nRequestsInDuration > 0)
       {
-        // 2 request per second, per key
-        // Note: duration must be > 1 second
-        m_aRequestRateLimiter = new InMemorySlidingWindowRequestRateLimiter (RequestLimitRule.of (Duration.ofSeconds (nDurationSecs),
-                                                                                                  nRequestsInDuration));
+        // Limit per key
+        m_aRequestRateLimiter = new SlidingWindowRateLimiter (Duration.ofSeconds (nDurationSecs), nRequestsInDuration);
         LOGGER.info ("Installed REST API rate limiter with a maximum of " +
                      nRequestsInDuration +
                      " requests per " +
@@ -118,7 +115,7 @@ public abstract class AbstractAPIExecutor implements IAPIExecutor
     if (m_bRateLimitEnabled)
     {
       final String sRateLimitKey = "ip:" + PeppolAPIHelper.getRemoteIPAddrProxyAware (aRequestScope.getRequest ());
-      final boolean bOverRateLimit = m_aRequestRateLimiter != null ? m_aRequestRateLimiter.overLimitWhenIncremented (sRateLimitKey)
+      final boolean bOverRateLimit = m_aRequestRateLimiter != null ? m_aRequestRateLimiter.isOverLimitWhenIncremented (sRateLimitKey)
                                                                    : false;
       if (bOverRateLimit)
       {

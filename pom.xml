@@ -161,12 +161,6 @@
         <version>${jakarta.servlet-api.version}</version>
       </dependency>
       <dependency>
-        <groupId>es.moki.ratelimitj</groupId>
-        <artifactId>ratelimitj-inmemory</artifactId>
-        <version>0.7.0</version>
-      </dependency>
-      
-      <dependency>
         <groupId>com.helger.peppol.ui</groupId>
         <artifactId>peppol-ui-types</artifactId>
         <version>${project.version}</version>
