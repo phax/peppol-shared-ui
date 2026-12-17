@@ -33,6 +33,8 @@ Modules listed in dependency order (each depends on those above it):
 5. **peppol-shared-as4** — AS4 message transmission UI pages
 6. **peppol-shared-validation** — Document validation UI: VES registry, validation controllers and configuration
 
+Java baseline: all modules build for Java 17 (the default of `com.helger:parent-pom`), except **peppol-shared-ui** and **peppol-shared-validation** (phive-rules requires Java 21), which set `<java.version>21</java.version>` in their own POMs. A module built for Java 17 must never depend on a Java 21 module (javac rejects the newer class files), so any module that depends on a Java 21 module must be Java 21 as well. Building the whole project needs JDK 21.
+
 In addition, **peppol-shared-ui-bom** is a Bill of Materials (BOM) with the managed versions of all the modules above. It uses `com.helger:parent-pom` as its parent (not this project's parent POM), so every new module must be added to it manually.
 
 ## Runtime version

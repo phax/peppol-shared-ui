@@ -23,6 +23,8 @@ This project consists of the following modules, in dependency order:
 * `peppol-shared-as4` - shared UI components related to AS4 message transmission
 * `peppol-shared-validation` - shared UI components related to document validation
 
+All modules require at least Java 17, except `peppol-shared-ui` and `peppol-shared-validation`, which require at least Java 21 (since v0.12.1).
+
 # Maven usage
 
 Use the following code in your `dependencyManagement` section to use it as a BOM:
@@ -40,6 +42,13 @@ Use the following code in your `dependencyManagement` section to use it as a BOM
 Note: prior to v0.11.4 there was no dedicated BOM and `peppol-shared-ui-parent-pom` had to be imported instead, which also carries the build configuration of this project.
 
 # News and Noteworthy
+
+v0.12.1 - 2026-12-17
+* All modules except `peppol-shared-ui` and `peppol-shared-validation` require only Java 17 again.
+  `peppol-shared-ui` and `peppol-shared-validation` still require at least Java 21
+* Updated to ph-commons 12.9.3
+* Updated to phive 13.0.3
+* Updated to phive-rules 5.1.4
 
 v0.12.0 - 2026-12-14
 * Requires at least Java 21
