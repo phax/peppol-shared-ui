@@ -16,6 +16,7 @@
  */
 package com.helger.peppol.sharedui.ui;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.html.jquery.JQueryAjaxBuilder;
 import com.helger.html.jscode.JSAssocArray;
 import com.helger.peppol.api.ajax.CPeppolSharedAjax;
@@ -30,6 +31,7 @@ import com.helger.photon.uictrls.datatables.ajax.AjaxExecutorDataTablesI18N;
 import com.helger.photon.uictrls.datatables.plugins.DataTablesPluginSearchHighlight;
 import com.helger.web.scope.IRequestWebScopeWithoutResponse;
 
+@NotThreadSafe ("Shares the mutable DataTables length menu with all tables")
 public final class SharedCommonUI
 {
   private static final DataTablesLengthMenu LENGTH_MENU = new DataTablesLengthMenu ().addItem (25)

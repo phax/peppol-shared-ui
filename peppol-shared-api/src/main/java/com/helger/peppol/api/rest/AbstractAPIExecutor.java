@@ -26,8 +26,11 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import com.helger.annotation.Nonempty;
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.base.enforce.ValueEnforcer;
+import com.helger.base.log.LogEscapeHelper;
 import com.helger.base.timing.StopWatch;
+import com.helger.base.trait.IGenericImplTrait;
 import com.helger.http.CHttp;
 import com.helger.http.CHttpHeader;
 import com.helger.httpclient.HttpClientSettings;
@@ -41,7 +44,10 @@ import com.helger.photon.app.PhotonUnifiedResponse;
 import com.helger.servlet.response.UnifiedResponse;
 import com.helger.web.scope.IRequestWebScopeWithoutResponse;
 
-public abstract class AbstractAPIExecutor implements IAPIExecutor
+@NotThreadSafe ("The rate limit settings are changed without locking")
+public abstract class AbstractAPIExecutor <IMPLTYPE extends AbstractAPIExecutor <IMPLTYPE>> implements
+                                          IAPIExecutor,
+                                          IGenericImplTrait <IMPLTYPE>
 {
   public static final int DEFAULT_RETRY_AFTER_SECONDS = 5;
   protected static final AtomicInteger COUNTER = new AtomicInteger (0);
@@ -63,7 +69,7 @@ public abstract class AbstractAPIExecutor implements IAPIExecutor
   }
 
   @NonNull
-  public final AbstractAPIExecutor setRateLimitEnabled (final boolean bEnabled)
+  public final IMPLTYPE setRateLimitEnabled (final boolean bEnabled)
   {
     if (bEnabled)
     {
@@ -94,7 +100,7 @@ public abstract class AbstractAPIExecutor implements IAPIExecutor
       m_bRateLimitEnabled = false;
       m_aRequestRateLimiter = null;
     }
-    return this;
+    return thisAsT ();
   }
 
   protected abstract void invokeAPI (@NonNull @Nonempty String sLogPrefix,
@@ -121,7 +127,7 @@ public abstract class AbstractAPIExecutor implements IAPIExecutor
       {
         // Too Many Requests
         if (LOGGER.isDebugEnabled ())
-          LOGGER.debug (sLogPrefix + "REST search rate limit exceeded for '" + sRateLimitKey + "'");
+          LOGGER.debug (sLogPrefix + "REST search rate limit exceeded for '" + LogEscapeHelper.getEscaped (sRateLimitKey) + "'");
 
         aUnifiedResponse.setStatus (CHttp.HTTP_TOO_MANY_REQUESTS)
                         .addCustomResponseHeader (CHttpHeader.RETRY_AFTER,

@@ -20,6 +20,9 @@ import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 import org.slf4j.Logger;
 
+import com.helger.annotation.concurrent.Immutable;
+
+@Immutable
 public class FeedbackCallbackLog implements IFeedbackCallback
 {
   private @NonNull final Logger m_aLogger;

@@ -24,6 +24,7 @@ import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
 import com.helger.annotation.Nonempty;
+import com.helger.annotation.concurrent.Immutable;
 import com.helger.base.id.IHasID;
 import com.helger.base.lang.EnumHelper;
 import com.helger.base.name.IHasDisplayName;
@@ -52,6 +53,7 @@ import com.helger.peppolid.peppol.process.PredefinedProcessIdentifierManager;
  *
  * @author Philip Helger
  */
+@Immutable
 public enum EIDType implements IHasID <String>, IHasDisplayName
 {
   PEPPOL_PARTICIPANT ("ppid", "Peppol Participant ID", EIDType::_peppolParticipantID),

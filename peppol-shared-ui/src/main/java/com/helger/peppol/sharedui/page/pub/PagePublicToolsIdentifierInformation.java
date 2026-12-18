@@ -24,6 +24,8 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import com.helger.annotation.Nonempty;
+import com.helger.annotation.concurrent.NotThreadSafe;
+import com.helger.base.log.LogEscapeHelper;
 import com.helger.base.string.StringHelper;
 import com.helger.collection.commons.CommonsArrayList;
 import com.helger.collection.commons.CommonsLinkedHashMap;
@@ -68,6 +70,7 @@ import com.helger.url.codec.URLCoder;
  *
  * @author Philip Helger
  */
+@NotThreadSafe
 public class PagePublicToolsIdentifierInformation extends AbstractAppWebPage
 {
   public static final String FIELD_ID_TYPE = "type";
@@ -131,7 +134,7 @@ public class PagePublicToolsIdentifierInformation extends AbstractAppWebPage
         STATS_ID_TYPE.increment (eIDType.getID ());
 
         bShowHeader = false;
-        LOGGER.info ("Checking identifier type " + eIDType.name () + " for value '" + sIDValue + "'");
+        LOGGER.info ("Checking identifier type " + eIDType.name () + " for value '" + LogEscapeHelper.getEscaped (sIDValue) + "'");
 
         final ErrorList aIDErrors = new ErrorList ();
         final ICommonsList <KVPair> aDetails = new CommonsArrayList <> ();

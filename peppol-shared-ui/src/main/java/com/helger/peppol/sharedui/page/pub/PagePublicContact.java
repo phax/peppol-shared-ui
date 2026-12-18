@@ -23,9 +23,11 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import com.helger.annotation.Nonempty;
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.base.debug.GlobalDebug;
 import com.helger.base.email.EmailAddress;
 import com.helger.base.email.EmailAddressHelper;
+import com.helger.base.log.LogEscapeHelper;
 import com.helger.base.string.StringHelper;
 import com.helger.html.hc.html.forms.HCEdit;
 import com.helger.html.hc.html.forms.HCHiddenField;
@@ -54,6 +56,7 @@ import com.helger.smtp.data.EEmailType;
 import com.helger.smtp.data.EmailData;
 import com.helger.smtp.scope.ScopedMailAPI;
 
+@NotThreadSafe
 public final class PagePublicContact extends AbstractAppWebPage
 {
   private static final Logger LOGGER = LoggerFactory.getLogger (PagePublicContact.class);
@@ -184,7 +187,11 @@ public final class PagePublicContact extends AbstractAppWebPage
         else
           if (_isSpamBody (sText))
           {
-            LOGGER.warn ("Ignoring spam contact form from '" + sEmail + "' with topic '" + sTopic + "'");
+            LOGGER.warn ("Ignoring spam contact form from '" +
+                         LogEscapeHelper.getEscaped (sEmail) +
+                         "' with topic '" +
+                         LogEscapeHelper.getEscaped (sTopic) +
+                         "'");
             if (GlobalDebug.isDebugMode ())
               aNodeList.addChild (h2 ("You are trying to send Spam"));
             AuditHelper.onAuditExecuteSuccess ("contact-spam-protection", sEmail, sTopic);

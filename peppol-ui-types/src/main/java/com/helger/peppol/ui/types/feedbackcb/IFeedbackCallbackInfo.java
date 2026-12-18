@@ -18,7 +18,9 @@ package com.helger.peppol.ui.types.feedbackcb;
 
 import org.jspecify.annotations.NonNull;
 
-public interface IFeedbackCallbackInfo
+import com.helger.base.callback.ICallback;
+
+public interface IFeedbackCallbackInfo extends ICallback
 {
   void info (@NonNull String s);
 }

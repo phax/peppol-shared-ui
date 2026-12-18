@@ -21,6 +21,7 @@ import java.util.Locale;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.html.hc.IHCNodeWithChildren;
 import com.helger.html.hc.html.grouping.HCDiv;
 import com.helger.peppol.ui.types.feedbackcb.IFeedbackCallback;
@@ -28,6 +29,7 @@ import com.helger.photon.bootstrap5.alert.BootstrapErrorBox;
 import com.helger.photon.bootstrap5.alert.BootstrapWarnBox;
 import com.helger.photon.bootstrap5.uictrls.ext.BootstrapTechnicalUI;
 
+@NotThreadSafe
 public class FeedbackCallbackAddToNode implements IFeedbackCallback
 {
   private @NonNull final IHCNodeWithChildren <?> m_aDestNode;

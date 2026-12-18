@@ -29,6 +29,7 @@ import org.slf4j.LoggerFactory;
 import org.w3c.dom.Document;
 
 import com.helger.annotation.Nonempty;
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.base.state.EValidity;
 import com.helger.base.state.IValidityIndicator;
 import com.helger.base.string.StringHelper;
@@ -86,6 +87,7 @@ import com.helger.smpclient.url.SMPDNSResolutionException;
 import com.helger.xml.serialize.read.DOMReader;
 import com.helger.xml.serialize.write.XMLWriter;
 
+@NotThreadSafe
 public class PageSecurePeppolSendAS4 extends AbstractBootstrapWebPage <WebPageExecutionContext>
 {
   public static final String FIELD_SENDER_ID = "senderid";

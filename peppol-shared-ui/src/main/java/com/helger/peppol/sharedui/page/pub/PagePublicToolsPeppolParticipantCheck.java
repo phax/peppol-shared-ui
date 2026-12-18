@@ -19,6 +19,7 @@ package com.helger.peppol.sharedui.page.pub;
 import org.jspecify.annotations.NonNull;
 
 import com.helger.annotation.Nonempty;
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.base.string.StringHelper;
 import com.helger.cache.regex.RegExHelper;
 import com.helger.collection.commons.ICommonsList;
@@ -54,6 +55,7 @@ import com.helger.photon.uictrls.famfam.EFamFamIcon;
 import com.helger.url.ISimpleURL;
 import com.helger.url.SimpleURL;
 
+@NotThreadSafe
 public class PagePublicToolsPeppolParticipantCheck extends AbstractAppWebPage
 {
   public static final String SML_PROD = "smlprod";

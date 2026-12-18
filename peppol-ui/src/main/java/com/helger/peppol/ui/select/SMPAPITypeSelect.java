@@ -20,6 +20,7 @@ import java.util.Locale;
 
 import org.jspecify.annotations.NonNull;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.edelivery.smp.ESMPAPIType;
 import com.helger.photon.core.form.RequestField;
 import com.helger.photon.uicore.html.select.HCExtSelect;
@@ -29,6 +30,7 @@ import com.helger.photon.uicore.html.select.HCExtSelect;
  *
  * @author Philip Helger
  */
+@NotThreadSafe
 public class SMPAPITypeSelect extends HCExtSelect
 {
   public SMPAPITypeSelect (@NonNull final RequestField aRF, @NonNull final Locale aDisplayLocale)

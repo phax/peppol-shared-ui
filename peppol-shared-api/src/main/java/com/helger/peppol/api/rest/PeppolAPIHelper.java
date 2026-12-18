@@ -30,6 +30,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import com.helger.annotation.concurrent.Immutable;
+import com.helger.annotation.style.ReturnsMutableCopy;
 import com.helger.base.callback.exception.IExceptionCallback;
 import com.helger.base.string.StringHelper;
 import com.helger.base.timing.StopWatch;
@@ -154,6 +155,7 @@ public final class PeppolAPIHelper
   }
 
   @Nullable
+  @ReturnsMutableCopy
   public static byte [] retrieveBusinessCardBytes (@NonNull final String sLogPrefix,
                                                    @NonNull final SMPQueryParams aSMPQueryParams,
                                                    @Nullable final Consumer <? super SMPHttpClientSettings> aHCSModifier,
@@ -344,6 +346,7 @@ public final class PeppolAPIHelper
    *         <code>null</code> if no document type list could be retrieved.
    */
   @Nullable
+  @ReturnsMutableCopy
   public static ICommonsOrderedMap <String, String> retrieveAllDocumentTypes (@NonNull final String sLogPrefix,
                                                                               @NonNull final SMPQueryParams aSMPQueryParams,
                                                                               @Nullable final Consumer <? super SMPHttpClientSettings> aHCSModifier,

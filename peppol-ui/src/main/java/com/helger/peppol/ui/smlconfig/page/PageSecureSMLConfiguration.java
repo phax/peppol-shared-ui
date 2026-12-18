@@ -23,6 +23,7 @@ import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
 import com.helger.annotation.Nonempty;
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.base.compare.ESortOrder;
 import com.helger.base.string.StringHelper;
 import com.helger.base.url.URLHelper;
@@ -64,6 +65,7 @@ import com.helger.photon.uictrls.datatables.column.DTCol;
 import com.helger.photon.uictrls.datatables.column.EDTColType;
 import com.helger.url.ISimpleURL;
 
+@NotThreadSafe
 public class PageSecureSMLConfiguration extends
                                         AbstractBootstrapWebPageForm <ISMLConfiguration, WebPageExecutionContext>
 {

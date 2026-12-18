@@ -22,7 +22,7 @@ import java.util.Locale;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
-import com.helger.annotation.concurrent.Immutable;
+import com.helger.annotation.concurrent.ThreadSafe;
 import com.helger.annotation.style.ReturnsMutableCopy;
 import com.helger.base.name.IHasDisplayName;
 import com.helger.collection.commons.CommonsHashMap;
@@ -42,7 +42,7 @@ import com.helger.phive.rules.all.PhiveRulesValidation;
 import com.helger.phive.xml.source.IValidationSourceXML;
 import com.helger.text.compare.ComparatorHelper;
 
-@Immutable
+@ThreadSafe ("The public registry is thread-safe itself")
 public final class VESRegistry
 {
   public static final ValidationExecutorSetRegistry <IValidationSourceXML> VES_REGISTRY = new ValidationExecutorSetRegistry <> ();

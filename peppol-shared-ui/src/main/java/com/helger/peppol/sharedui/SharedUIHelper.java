@@ -20,7 +20,9 @@ import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
 import com.helger.annotation.Nonempty;
-import com.helger.annotation.concurrent.Immutable;
+import com.helger.annotation.concurrent.GuardedBy;
+import com.helger.annotation.concurrent.ThreadSafe;
+import com.helger.base.concurrent.SimpleReadWriteLock;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.base.string.StringHelper;
 import com.helger.edelivery.smp.ISMPTransportProfile;
@@ -32,9 +34,12 @@ import com.helger.peppolid.peppol.pidscheme.EPredefinedParticipantIdentifierSche
  *
  * @author Philip Helger
  */
-@Immutable
+@ThreadSafe
 public final class SharedUIHelper
 {
+  private static final SimpleReadWriteLock RW_LOCK = new SimpleReadWriteLock ();
+
+  @GuardedBy ("RW_LOCK")
   private static String s_sAppNamePrefix = "Peppol-Shared-UI";
 
   private SharedUIHelper ()
@@ -43,14 +48,14 @@ public final class SharedUIHelper
   public static void setApplicationName (@NonNull @Nonempty final String sAppName)
   {
     ValueEnforcer.notEmpty (sAppName, "AppName");
-    s_sAppNamePrefix = sAppName;
+    RW_LOCK.writeLocked (() -> s_sAppNamePrefix = sAppName);
   }
 
   @NonNull
   @Nonempty
   public static String getApplicationTitle ()
   {
-    return s_sAppNamePrefix + (SharedUIConfig.isTestVersion () ? " [TEST]" : "");
+    return RW_LOCK.readLockedGet (() -> s_sAppNamePrefix) + (SharedUIConfig.isTestVersion () ? " [TEST]" : "");
   }
 
   @Nullable

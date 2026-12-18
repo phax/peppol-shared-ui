@@ -20,10 +20,12 @@ import java.util.Locale;
 
 import org.jspecify.annotations.NonNull;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.peppolid.peppol.pidscheme.EPredefinedParticipantIdentifierScheme;
 import com.helger.photon.core.form.RequestField;
 import com.helger.photon.uicore.html.select.HCExtSelect;
 
+@NotThreadSafe
 public class ParticipantIdentifierSchemeSelect extends HCExtSelect
 {
   public ParticipantIdentifierSchemeSelect (@NonNull final RequestField aRF, @NonNull final Locale aDisplayLocale)

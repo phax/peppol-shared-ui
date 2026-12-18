@@ -27,6 +27,8 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import com.helger.annotation.Nonempty;
+import com.helger.annotation.concurrent.NotThreadSafe;
+import com.helger.base.log.LogEscapeHelper;
 import com.helger.base.timing.StopWatch;
 import com.helger.datetime.helper.PDTFactory;
 import com.helger.json.IJsonObject;
@@ -50,7 +52,8 @@ import com.helger.xml.microdom.MicroElement;
  *
  * @author Philip Helger
  */
-public final class APIGetCheckPeppolParticipantRegistered extends AbstractAPIExecutor
+@NotThreadSafe
+public final class APIGetCheckPeppolParticipantRegistered extends AbstractAPIExecutor <APIGetCheckPeppolParticipantRegistered>
 {
   private static final Logger LOGGER = LoggerFactory.getLogger (APIGetCheckPeppolParticipantRegistered.class);
 
@@ -129,7 +132,7 @@ public final class APIGetCheckPeppolParticipantRegistered extends AbstractAPIExe
     if (aParticipantID == null)
     {
       final String sMsg = "The provided Peppol Participant ID '" + sParticipantID + "' is invalid";
-      LOGGER.error (sLogPrefix + sMsg);
+      LOGGER.error (sLogPrefix + LogEscapeHelper.getEscaped (sMsg));
       aUnifiedResponse.createBadRequest ().text (sMsg);
       return;
     }

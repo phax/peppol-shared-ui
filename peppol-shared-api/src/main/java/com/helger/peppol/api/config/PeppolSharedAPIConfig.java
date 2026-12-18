@@ -18,6 +18,7 @@ package com.helger.peppol.api.config;
 
 import org.jspecify.annotations.NonNull;
 
+import com.helger.annotation.concurrent.Immutable;
 import com.helger.annotation.style.UsedViaReflection;
 import com.helger.base.debug.GlobalDebug;
 import com.helger.config.IConfig;
@@ -29,6 +30,7 @@ import com.helger.peppol.ui.types.config.PeppolSharedConfig;
  *
  * @author Philip Helger
  */
+@Immutable
 public final class PeppolSharedAPIConfig
 {
   @Deprecated

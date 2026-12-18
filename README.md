@@ -43,12 +43,17 @@ Note: prior to v0.11.4 there was no dedicated BOM and `peppol-shared-ui-parent-p
 
 # News and Noteworthy
 
-v0.12.1 - 2026-12-17
+v0.12.1 - work in progress
 * All modules except `peppol-shared-ui` and `peppol-shared-validation` require only Java 17 again.
   `peppol-shared-ui` and `peppol-shared-validation` still require at least Java 21
-* Updated to ph-commons 12.9.3
+* Updated to ph-commons 12.9.4
 * Updated to phive 13.0.3
 * Updated to phive-rules 5.1.4
+* Values from requests and SMP responses are escaped with `LogEscapeHelper` before they are logged, so that they cannot forge log entries
+* `AbstractAPIExecutor` is now self-typed (`AbstractAPIExecutor <IMPLTYPE>`), so `setRateLimitEnabled` returns the concrete class. Subclasses should add their own class as the type parameter
+* `SharedUIHelper.setApplicationName` is now thread-safe
+* All classes declare their thread-safety contract (`@Immutable`, `@ThreadSafe` or `@NotThreadSafe`)
+* `IFeedbackCallbackInfo`, `IFeedbackCallbackWarn` and `IFeedbackCallbackError` now extend the marker interface `ICallback`
 
 v0.12.0 - 2026-12-14
 * Requires at least Java 21

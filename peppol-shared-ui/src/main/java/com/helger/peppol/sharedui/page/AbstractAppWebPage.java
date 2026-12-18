@@ -19,9 +19,11 @@ package com.helger.peppol.sharedui.page;
 import org.jspecify.annotations.NonNull;
 
 import com.helger.annotation.Nonempty;
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.photon.bootstrap5.pages.AbstractBootstrapWebPage;
 import com.helger.photon.uicore.page.WebPageExecutionContext;
 
+@NotThreadSafe
 public abstract class AbstractAppWebPage extends AbstractBootstrapWebPage <WebPageExecutionContext>
 {
   public AbstractAppWebPage (@NonNull @Nonempty final String sID, @NonNull final String sName)

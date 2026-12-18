@@ -20,6 +20,7 @@ import java.util.Locale;
 
 import org.jspecify.annotations.NonNull;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.peppol.smp.ESMPTransportProfile;
 import com.helger.photon.core.form.RequestField;
 import com.helger.photon.uicore.html.select.HCExtSelect;
@@ -29,6 +30,7 @@ import com.helger.photon.uicore.html.select.HCExtSelect;
  *
  * @author Philip Helger
  */
+@NotThreadSafe
 public class SMPTransportProfileSelect extends HCExtSelect
 {
   public SMPTransportProfileSelect (@NonNull final RequestField aRF, @NonNull final Locale aDisplayLocale)

@@ -19,6 +19,7 @@ package com.helger.peppol.ui.types.smp;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.edelivery.smp.ESMPAPIType;
 import com.helger.peppol.sml.ISMLInfo;
@@ -30,6 +31,7 @@ import com.helger.peppolid.factory.IIdentifierFactory;
  *
  * @author Philip Helger
  */
+@NotThreadSafe
 public class SMPQueryParamsUI extends SMPQueryParams
 {
   private final boolean m_bIsProductionSML;

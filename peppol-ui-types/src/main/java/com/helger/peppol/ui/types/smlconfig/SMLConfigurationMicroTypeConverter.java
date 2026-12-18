@@ -19,6 +19,7 @@ package com.helger.peppol.ui.types.smlconfig;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
+import com.helger.annotation.concurrent.Immutable;
 import com.helger.annotation.misc.ContainsSoftMigration;
 import com.helger.edelivery.smp.ESMPAPIType;
 import com.helger.peppol.sml.SMLInfo;
@@ -30,6 +31,7 @@ import com.helger.xml.microdom.MicroQName;
 import com.helger.xml.microdom.convert.IMicroTypeConverter;
 import com.helger.xml.microdom.convert.MicroTypeConverter;
 
+@Immutable
 public final class SMLConfigurationMicroTypeConverter implements IMicroTypeConverter <SMLConfiguration>
 {
   private static final String ELEMENT_SML_INFO = "smlinfo";

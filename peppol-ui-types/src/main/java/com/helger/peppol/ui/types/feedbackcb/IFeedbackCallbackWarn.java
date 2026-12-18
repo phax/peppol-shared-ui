@@ -19,7 +19,9 @@ package com.helger.peppol.ui.types.feedbackcb;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
-public interface IFeedbackCallbackWarn
+import com.helger.base.callback.ICallback;
+
+public interface IFeedbackCallbackWarn extends ICallback
 {
   default void warn (@NonNull final String s)
   {

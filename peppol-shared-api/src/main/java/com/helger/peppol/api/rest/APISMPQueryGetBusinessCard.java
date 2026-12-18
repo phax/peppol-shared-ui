@@ -25,7 +25,9 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import com.helger.annotation.Nonempty;
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.base.CGlobal;
+import com.helger.base.log.LogEscapeHelper;
 import com.helger.base.timing.StopWatch;
 import com.helger.datetime.helper.PDTFactory;
 import com.helger.json.IJsonObject;
@@ -36,7 +38,8 @@ import com.helger.photon.api.IAPIDescriptor;
 import com.helger.photon.app.PhotonUnifiedResponse;
 import com.helger.web.scope.IRequestWebScopeWithoutResponse;
 
-public final class APISMPQueryGetBusinessCard extends AbstractAPIExecutor
+@NotThreadSafe
+public final class APISMPQueryGetBusinessCard extends AbstractAPIExecutor <APISMPQueryGetBusinessCard>
 {
   private static final Logger LOGGER = LoggerFactory.getLogger (APISMPQueryGetBusinessCard.class);
 
@@ -60,7 +63,7 @@ public final class APISMPQueryGetBusinessCard extends AbstractAPIExecutor
     final StopWatch aSW = StopWatch.createdStarted ();
 
     final SMPQueryParams aSMPQueryParams = PeppolAPIHelper.resolveSMPQueryParams (sSMLID, sParticipantID, sMsg -> {
-      LOGGER.warn (sLogPrefix + sMsg);
+      LOGGER.warn (sLogPrefix + LogEscapeHelper.getEscaped (sMsg));
       aUnifiedResponse.createNotFound ().text (sMsg);
     });
     if (aSMPQueryParams == null)
@@ -86,7 +89,7 @@ public final class APISMPQueryGetBusinessCard extends AbstractAPIExecutor
                           "' for the provided SML '" +
                           aSMPQueryParams.getSMLInfo ().getID () +
                           "'";
-      LOGGER.warn (sLogPrefix + sMsg);
+      LOGGER.warn (sLogPrefix + LogEscapeHelper.getEscaped (sMsg));
       aUnifiedResponse.createNotFound ().text (sMsg);
     }
     else

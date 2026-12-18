@@ -18,6 +18,7 @@ package com.helger.peppol.ui.types.smlconfig;
 
 import org.jspecify.annotations.NonNull;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.annotation.style.ReturnsMutableObject;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.base.hashcode.HashCodeGenerator;
@@ -29,6 +30,7 @@ import com.helger.peppol.sml.ESML;
 import com.helger.peppol.sml.SMLInfo;
 import com.helger.peppolid.factory.ESMPIdentifierType;
 
+@NotThreadSafe
 public final class SMLConfiguration implements ISMLConfiguration
 {
   public static final ObjectType OT = new ObjectType ("sml.configuration");

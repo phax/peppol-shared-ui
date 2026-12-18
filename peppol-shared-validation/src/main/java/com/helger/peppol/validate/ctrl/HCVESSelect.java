@@ -21,6 +21,8 @@ import java.util.Locale;
 import org.jspecify.annotations.NonNull;
 
 import com.helger.annotation.Nonempty;
+import com.helger.annotation.concurrent.NotThreadSafe;
+import com.helger.annotation.style.ReturnsMutableCopy;
 import com.helger.collection.commons.CommonsArrayList;
 import com.helger.collection.commons.CommonsHashSet;
 import com.helger.collection.commons.ICommonsList;
@@ -36,6 +38,7 @@ import com.helger.text.compare.ComparatorHelper;
 import com.helger.text.compare.NaturalNumericOrderComparator;
 
 @SuppressWarnings ("deprecation")
+@NotThreadSafe
 public final class HCVESSelect extends HCExtSelect
 {
   // Explicit exclude certain artefacts (because the same artefacts are
@@ -53,6 +56,7 @@ public final class HCVESSelect extends HCExtSelect
 
   @NonNull
   @Nonempty
+  @ReturnsMutableCopy
   public static ICommonsList <IValidationExecutorSet <IValidationSourceXML>> getAllSortedCorrect (@NonNull final Locale aDisplayLocale)
   {
     final ICommonsList <IValidationExecutorSet <IValidationSourceXML>> aAll = new CommonsArrayList <> ();

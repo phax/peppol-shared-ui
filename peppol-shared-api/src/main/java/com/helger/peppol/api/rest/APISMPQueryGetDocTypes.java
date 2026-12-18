@@ -25,7 +25,9 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import com.helger.annotation.Nonempty;
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.base.CGlobal;
+import com.helger.base.log.LogEscapeHelper;
 import com.helger.base.timing.StopWatch;
 import com.helger.collection.commons.CommonsTreeMap;
 import com.helger.collection.commons.ICommonsOrderedMap;
@@ -45,7 +47,8 @@ import com.helger.photon.api.IAPIDescriptor;
 import com.helger.photon.app.PhotonUnifiedResponse;
 import com.helger.web.scope.IRequestWebScopeWithoutResponse;
 
-public final class APISMPQueryGetDocTypes extends AbstractAPIExecutor
+@NotThreadSafe
+public final class APISMPQueryGetDocTypes extends AbstractAPIExecutor <APISMPQueryGetDocTypes>
 {
   public static final String PARAM_VERIFY_SIGNATURE = "verifySignature";
   public static final String PARAM_XML_SCHEMA_VALIDATION = "xmlSchemaValidation";
@@ -76,7 +79,7 @@ public final class APISMPQueryGetDocTypes extends AbstractAPIExecutor
     final StopWatch aSW = StopWatch.createdStarted ();
 
     final SMPQueryParams aSMPQueryParams = PeppolAPIHelper.resolveSMPQueryParams (sSMLID, sParticipantID, sMsg -> {
-      LOGGER.warn (sLogPrefix + sMsg);
+      LOGGER.warn (sLogPrefix + LogEscapeHelper.getEscaped (sMsg));
       aUnifiedResponse.createNotFound ().text (sMsg);
     });
     if (aSMPQueryParams == null)
@@ -137,7 +140,7 @@ public final class APISMPQueryGetDocTypes extends AbstractAPIExecutor
                           "' for the provided SML '" +
                           aSMPQueryParams.getSMLInfo ().getID () +
                           "'";
-      LOGGER.warn (sLogPrefix + sMsg);
+      LOGGER.warn (sLogPrefix + LogEscapeHelper.getEscaped (sMsg));
       aUnifiedResponse.createNotFound ().text (sMsg);
     }
     else

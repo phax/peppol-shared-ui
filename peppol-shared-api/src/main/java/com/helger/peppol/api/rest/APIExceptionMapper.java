@@ -22,7 +22,9 @@ import org.jspecify.annotations.Nullable;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import com.helger.annotation.concurrent.Immutable;
 import com.helger.base.debug.GlobalDebug;
+import com.helger.base.log.LogEscapeHelper;
 import com.helger.base.state.EHandled;
 import com.helger.base.string.StringHelper;
 import com.helger.peppol.api.config.PeppolSharedAPIConfig;
@@ -38,6 +40,7 @@ import jakarta.servlet.http.HttpServletResponse;
  *
  * @author Philip Helger
  */
+@Immutable
 public class APIExceptionMapper extends AbstractAPIExceptionMapper
 {
   private static final Logger LOGGER = LoggerFactory.getLogger (APIExceptionMapper.class);
@@ -49,7 +52,7 @@ public class APIExceptionMapper extends AbstractAPIExceptionMapper
     else
       LOGGER.error (sMsg +
                     " - " +
-                    getResponseEntityWithoutStackTrace (t) +
+                    LogEscapeHelper.getEscaped (getResponseEntityWithoutStackTrace (t)) +
                     " (turn on REST exception logging to see all details)");
   }
 

@@ -16,6 +16,7 @@
  */
 package com.helger.peppol.ui.types.config;
 
+import com.helger.annotation.concurrent.Immutable;
 import com.helger.annotation.style.IsSPIImplementation;
 import com.helger.peppol.ui.types.smlconfig.SMLConfiguration;
 import com.helger.peppol.ui.types.smlconfig.SMLConfigurationMicroTypeConverter;
@@ -28,6 +29,7 @@ import com.helger.xml.microdom.convert.IMicroTypeConverterRegistry;
  * @author Philip Helger
  */
 @IsSPIImplementation
+@Immutable
 public final class PhotonPeppolMicroTypeConverterRegistarSPI implements IMicroTypeConverterRegistrarSPI
 {
   public void registerMicroTypeConverter (final IMicroTypeConverterRegistry aRegistry)

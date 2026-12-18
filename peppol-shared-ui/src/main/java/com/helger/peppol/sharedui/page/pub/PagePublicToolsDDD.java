@@ -24,6 +24,7 @@ import org.slf4j.LoggerFactory;
 import org.w3c.dom.Document;
 
 import com.helger.annotation.Nonempty;
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.base.string.StringHelper;
 import com.helger.collection.helper.CollectionSort;
 import com.helger.ddd.DDDVersion;
@@ -48,6 +49,7 @@ import com.helger.photon.uicore.page.WebPageExecutionContext;
 import com.helger.url.SimpleURL;
 import com.helger.xml.serialize.read.DOMReader;
 
+@NotThreadSafe
 public final class PagePublicToolsDDD extends AbstractBootstrapWebPage <WebPageExecutionContext>
 {
   private static final Logger LOGGER = LoggerFactory.getLogger (PagePublicToolsDDD.class);

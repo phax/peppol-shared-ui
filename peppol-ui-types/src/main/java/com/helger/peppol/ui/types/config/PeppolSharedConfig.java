@@ -19,6 +19,7 @@ package com.helger.peppol.ui.types.config;
 import org.jspecify.annotations.NonNull;
 
 import com.helger.annotation.concurrent.GuardedBy;
+import com.helger.annotation.concurrent.ThreadSafe;
 import com.helger.annotation.style.UsedViaReflection;
 import com.helger.base.concurrent.SimpleReadWriteLock;
 import com.helger.base.enforce.ValueEnforcer;
@@ -32,6 +33,7 @@ import com.helger.scope.singleton.AbstractGlobalSingleton;
  *
  * @author Philip Helger
  */
+@ThreadSafe
 public final class PeppolSharedConfig extends AbstractGlobalSingleton
 {
   private static final SimpleReadWriteLock RW_LOCK = new SimpleReadWriteLock ();

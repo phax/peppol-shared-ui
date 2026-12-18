@@ -25,6 +25,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import com.helger.annotation.concurrent.Immutable;
+import com.helger.annotation.style.ReturnsMutableObject;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.security.certificate.CertificateDecodeHelper;
 import com.helger.xsds.xmldsig.KeyInfoType;
@@ -62,6 +63,7 @@ public final class XMLDSig10Helper
   }
 
   @Nullable
+  @ReturnsMutableObject ("The byte array of the passed signature")
   public static byte [] getSigningCertificateBytes (@NonNull final SignatureType aSignature)
   {
     ValueEnforcer.notNull (aSignature, "Signature");

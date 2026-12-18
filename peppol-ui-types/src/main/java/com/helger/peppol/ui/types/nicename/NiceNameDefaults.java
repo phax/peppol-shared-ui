@@ -18,6 +18,7 @@ package com.helger.peppol.ui.types.nicename;
 
 import org.jspecify.annotations.NonNull;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.annotation.style.ReturnsMutableObject;
 import com.helger.collection.commons.CommonsArrayList;
 import com.helger.collection.commons.CommonsLinkedHashMap;
@@ -32,6 +33,7 @@ import com.helger.peppolid.factory.PeppolIdentifierFactory;
  *
  * @author Philip Helger
  */
+@NotThreadSafe ("Hands out the mutable default maps")
 public final class NiceNameDefaults
 {
   private static final ICommonsOrderedMap <String, NiceNameEntry> DEFAULT_DOCTYPES = new CommonsLinkedHashMap <> ();

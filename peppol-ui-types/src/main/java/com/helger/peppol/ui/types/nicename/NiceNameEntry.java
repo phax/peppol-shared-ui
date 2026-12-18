@@ -20,6 +20,8 @@ import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
 import com.helger.annotation.Nonempty;
+import com.helger.annotation.concurrent.NotThreadSafe;
+import com.helger.annotation.style.ReturnsMutableCopy;
 import com.helger.base.hashcode.HashCodeGenerator;
 import com.helger.base.string.StringHelper;
 import com.helger.base.tostring.ToStringGenerator;
@@ -28,6 +30,12 @@ import com.helger.collection.commons.ICommonsList;
 import com.helger.peppolid.IProcessIdentifier;
 import com.helger.peppolid.codelist.ECodeListItemState;
 
+/**
+ * A single nice name entry.
+ *
+ * @author Philip Helger
+ */
+@NotThreadSafe ("All fields are final, but the process identifiers passed in and returned are mutable objects shared with the caller")
 public final class NiceNameEntry
 {
   private final String m_sName;
@@ -77,6 +85,7 @@ public final class NiceNameEntry
   }
 
   @Nullable
+  @ReturnsMutableCopy
   public ICommonsList <IProcessIdentifier> getAllProcIDs ()
   {
     return m_aProcIDs == null ? null : m_aProcIDs.getClone ();

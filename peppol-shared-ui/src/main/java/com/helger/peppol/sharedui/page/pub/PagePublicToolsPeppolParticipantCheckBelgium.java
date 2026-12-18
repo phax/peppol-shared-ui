@@ -23,6 +23,8 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import com.helger.annotation.Nonempty;
+import com.helger.annotation.concurrent.NotThreadSafe;
+import com.helger.base.log.LogEscapeHelper;
 import com.helger.base.string.StringHelper;
 import com.helger.base.string.StringImplode;
 import com.helger.base.string.StringRemove;
@@ -59,6 +61,7 @@ import com.helger.photon.uictrls.famfam.EFamFamIcon;
 import com.helger.url.ISimpleURL;
 import com.helger.url.SimpleURL;
 
+@NotThreadSafe
 public class PagePublicToolsPeppolParticipantCheckBelgium extends AbstractAppWebPage
 {
   public static final String FIELD_ID_VALUE = "value";
@@ -96,7 +99,7 @@ public class PagePublicToolsPeppolParticipantCheckBelgium extends AbstractAppWeb
 
     for (final String sParticipantIDValue : aParticipantIDs)
     {
-      LOGGER.info ("Performing Belgium Participant Check for '" + sParticipantIDValue + "'");
+      LOGGER.info ("Performing Belgium Participant Check for '" + LogEscapeHelper.getEscaped (sParticipantIDValue) + "'");
 
       if (aParticipantIDs.size () > 1)
         aNodeList.addChild (h2 (code (sParticipantIDValue)));

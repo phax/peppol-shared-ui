@@ -43,8 +43,10 @@ import org.xbill.DNS.TextParseException;
 import org.xbill.DNS.Type;
 
 import com.helger.annotation.Nonempty;
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.base.email.EmailAddressHelper;
 import com.helger.base.id.factory.GlobalIDFactory;
+import com.helger.base.log.LogEscapeHelper;
 import com.helger.base.numeric.mutable.MutableInt;
 import com.helger.base.state.ETriState;
 import com.helger.base.string.StringCount;
@@ -178,6 +180,7 @@ import com.helger.xml.serialize.write.XMLWriter;
 
 import jakarta.xml.bind.JAXBException;
 
+@NotThreadSafe
 public class PagePublicToolsParticipantInformation extends AbstractAppWebPage
 {
   public static final String DEFAULT_ID_SCHEME = PeppolIdentifierHelper.DEFAULT_PARTICIPANT_SCHEME;
@@ -209,7 +212,7 @@ public class PagePublicToolsParticipantInformation extends AbstractAppWebPage
   {
     if (StringHelper.isNotEmpty (sPIValue))
       if (LOGGER.isDebugEnabled ())
-        LOGGER.debug ("Getting PI scheme details from '" + sPIValue + "'");
+        LOGGER.debug ("Getting PI scheme details from '" + LogEscapeHelper.getEscaped (sPIValue) + "'");
 
     if (StringHelper.getLength (sPIValue) < 4)
       return "";
@@ -1183,7 +1186,9 @@ public class PagePublicToolsParticipantInformation extends AbstractAppWebPage
                   // Must be SHA-256
                   if (!"http://www.w3.org/2001/04/xmldsig-more#rsa-sha256".equals (sSignatureHashAlgo))
                   {
-                    LOGGER.warn ("Found usage of the wrong signature algorithm '" + sSignatureHashAlgo + "'");
+                    LOGGER.warn ("Found usage of the wrong signature algorithm '" +
+                                 LogEscapeHelper.getEscaped (sSignatureHashAlgo) +
+                                 "'");
                     aLIDocTypeID.addChild (error (div ("Using the wrong signature algorithm: ").addChild (code (sSignatureHashAlgo))));
                   }
 
@@ -1387,7 +1392,10 @@ public class PagePublicToolsParticipantInformation extends AbstractAppWebPage
             if (LOGGER.isDebugEnabled ())
               LOGGER.debug ("Participant Information Error", ex);
             else
-              LOGGER.warn ("Participant Information Error: " + ex.getClass ().getName () + " - " + ex.getMessage ());
+              LOGGER.warn ("Participant Information Error: " +
+                           ex.getClass ().getName () +
+                           " - " +
+                           LogEscapeHelper.getEscaped (ex.getMessage ()));
 
             final BootstrapErrorBox aErrorBox = error (div ("Error querying SMP. Try disabling 'XML Schema validation'.")).addChild (BootstrapTechnicalUI.getTechnicalDetailsNode (ex,
                                                                                                                                                                                    aDisplayLocale));
@@ -1406,7 +1414,10 @@ public class PagePublicToolsParticipantInformation extends AbstractAppWebPage
             if (LOGGER.isDebugEnabled ())
               LOGGER.debug ("Participant Information Error", ex);
             else
-              LOGGER.warn ("Participant Information Error: " + ex.getClass ().getName () + " - " + ex.getMessage (),
+              LOGGER.warn ("Participant Information Error: " +
+                           ex.getClass ().getName () +
+                           " - " +
+                           LogEscapeHelper.getEscaped (ex.getMessage ()),
                            ex);
 
             final BootstrapErrorBox aErrorBox = error (div ("Error querying SMP.")).addChild (BootstrapTechnicalUI.getTechnicalDetailsNode (ex,
@@ -1798,7 +1809,8 @@ public class PagePublicToolsParticipantInformation extends AbstractAppWebPage
     }
     catch (final RuntimeException ex)
     {
-      LOGGER.debug ("Participant Information Error", ex);
+      if (LOGGER.isDebugEnabled ())
+        LOGGER.debug ("Participant Information Error", ex);
 
       new InternalErrorBuilder ().setRequestScope (aRequestScope)
                                  .setDisplayLocale (aDisplayLocale)
