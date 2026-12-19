@@ -43,7 +43,7 @@ Note: prior to v0.11.4 there was no dedicated BOM and `peppol-shared-ui-parent-p
 
 # News and Noteworthy
 
-v0.12.1 - work in progress
+v0.12.1 - 2026-12-20
 * All modules except `peppol-shared-ui` and `peppol-shared-validation` require only Java 17 again.
   `peppol-shared-ui` and `peppol-shared-validation` still require at least Java 21
 * Updated to ph-commons 12.9.4
