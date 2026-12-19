@@ -27,7 +27,7 @@
   </parent>
   <groupId>com.helger.peppol.ui</groupId>
   <artifactId>peppol-shared-ui-bom</artifactId>
-  <version>0.12.1</version>
+  <version>0.12.2-SNAPSHOT</version>
   <packaging>pom</packaging>
   <name>peppol-shared-ui-bom</name>
   <description>Bill of Materials for all peppol-shared-ui artifacts</description>
@@ -86,8 +86,4 @@
       </dependency>
     </dependencies>
   </dependencyManagement>
-
-  <scm>
-    <tag>peppol-shared-ui-parent-pom-0.12.1</tag>
-  </scm>
 </project>
