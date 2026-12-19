@@ -32,6 +32,7 @@ import org.slf4j.LoggerFactory;
 import com.helger.annotation.concurrent.Immutable;
 import com.helger.annotation.style.ReturnsMutableCopy;
 import com.helger.base.callback.exception.IExceptionCallback;
+import com.helger.base.log.LogEscapeHelper;
 import com.helger.base.string.StringHelper;
 import com.helger.base.timing.StopWatch;
 import com.helger.collection.commons.CommonsLinkedHashMap;
@@ -281,7 +282,7 @@ public final class PeppolAPIHelper
                    "' - " +
                    ex.getClass ().getName () +
                    " - " +
-                   ex.getMessage ());
+                   LogEscapeHelper.getEscaped (ex.getMessage ()));
       ret = null;
     }
 

@@ -18,11 +18,12 @@ package com.helger.peppol.ui.types.smp;
 
 import org.jspecify.annotations.NonNull;
 
+import com.helger.base.callback.ICallback;
 import com.helger.smpclient.bdxr1.BDXRClientReadOnly;
 import com.helger.smpclient.bdxr2.BDXR2ClientReadOnly;
 import com.helger.smpclient.peppol.SMPClientReadOnly;
 
-public interface ISMPClientCreationCallback
+public interface ISMPClientCreationCallback extends ICallback
 {
   void onPeppolSMPClient (@NonNull SMPClientReadOnly aSMPClient);
 

@@ -54,6 +54,7 @@ v0.12.1 - work in progress
 * `SharedUIHelper.setApplicationName` is now thread-safe
 * All classes declare their thread-safety contract (`@Immutable`, `@ThreadSafe` or `@NotThreadSafe`)
 * `IFeedbackCallbackInfo`, `IFeedbackCallbackWarn` and `IFeedbackCallbackError` now extend the marker interface `ICallback`
+* `ISMPClientCreationCallback` and `ISMPExtensionsCallback` now extend the marker interface `ICallback`
 
 v0.12.0 - 2026-12-14
 * Requires at least Java 21

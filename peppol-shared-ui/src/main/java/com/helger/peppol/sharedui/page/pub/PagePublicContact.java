@@ -213,11 +213,11 @@ public final class PagePublicContact extends AbstractAppWebPage
             aEmailData.setBody (aSB.toString ());
 
             LOGGER.info ("Sending contact form from '" +
-                         sName +
+                         LogEscapeHelper.getEscaped (sName) +
                          "' and email '" +
-                         sEmail +
+                         LogEscapeHelper.getEscaped (sEmail) +
                          "' with topic '" +
-                         sTopic +
+                         LogEscapeHelper.getEscaped (sTopic) +
                          "'");
             ScopedMailAPI.getInstance ().queueMail (InternalErrorSettings.getSMTPSettings (), aEmailData);
           }

@@ -25,6 +25,7 @@ import org.slf4j.LoggerFactory;
 
 import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.base.enforce.ValueEnforcer;
+import com.helger.base.log.LogEscapeHelper;
 import com.helger.base.state.ESuccess;
 import com.helger.edelivery.smp.ESMPAPIType;
 import com.helger.peppol.servicedomain.EPeppolNetwork;
@@ -164,9 +165,9 @@ public class SMPQueryParams
       // Participant ID is invalid for this scheme
       if (bLogOnError)
         LOGGER.error ("Failed to parse participant ID '" +
-                      sParticipantIDScheme +
+                      LogEscapeHelper.getEscaped (sParticipantIDScheme) +
                       "' and '" +
-                      sParticipantIDValue +
+                      LogEscapeHelper.getEscaped (sParticipantIDValue) +
                       "'");
       return ESuccess.FAILURE;
     }

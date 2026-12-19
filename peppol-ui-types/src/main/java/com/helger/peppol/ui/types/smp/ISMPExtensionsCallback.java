@@ -20,7 +20,9 @@ import java.util.List;
 
 import org.jspecify.annotations.NonNull;
 
-public interface ISMPExtensionsCallback
+import com.helger.base.callback.ICallback;
+
+public interface ISMPExtensionsCallback extends ICallback
 {
   void onPeppolSMPExtension (com.helger.xsds.peppol.smp1.@NonNull ExtensionType aExtension);
 
