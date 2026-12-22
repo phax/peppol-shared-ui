@@ -110,6 +110,7 @@ import com.helger.peppol.businesscard.helper.PDBusinessCardHelper;
 import com.helger.peppol.security.PeppolTrustStores;
 import com.helger.peppol.servicedomain.EPeppolNetwork;
 import com.helger.peppol.sharedui.page.AbstractAppWebPage;
+import com.helger.peppol.sharedui.page.IWebPageNodeCallback;
 import com.helger.peppol.sml.ISMLInfo;
 import com.helger.peppol.smp.ESMPTransportProfile;
 import com.helger.peppol.ui.CertificateUI;
@@ -206,6 +207,8 @@ public class PagePublicToolsParticipantInformation extends AbstractAppWebPage
                                                                              .build ();
 
   private final String m_sUserAgent;
+  private IWebPageNodeCallback m_aBeforeFormCallback;
+  private IWebPageNodeCallback m_aAfterFormCallback;
 
   @NonNull
   public static String getSchemeHelpText (@Nullable final String sPIValue)
@@ -247,6 +250,60 @@ public class PagePublicToolsParticipantInformation extends AbstractAppWebPage
   {
     super (sID, sName);
     m_sUserAgent = sUserAgent;
+  }
+
+  /**
+   * @return The callback providing the node to be added directly before the
+   *         input form. May be <code>null</code>.
+   * @since 0.12.2
+   */
+  @Nullable
+  public final IWebPageNodeCallback getBeforeFormCallback ()
+  {
+    return m_aBeforeFormCallback;
+  }
+
+  /**
+   * Set the callback providing the node to be added directly before the input
+   * form, e.g. for custom advertisement.
+   *
+   * @param aBeforeFormCallback
+   *        The callback to use. May be <code>null</code>.
+   * @return this for chaining
+   * @since 0.12.2
+   */
+  @NonNull
+  public final PagePublicToolsParticipantInformation setBeforeFormCallback (@Nullable final IWebPageNodeCallback aBeforeFormCallback)
+  {
+    m_aBeforeFormCallback = aBeforeFormCallback;
+    return this;
+  }
+
+  /**
+   * @return The callback providing the node to be added directly after the
+   *         input form. May be <code>null</code>.
+   * @since 0.12.2
+   */
+  @Nullable
+  public final IWebPageNodeCallback getAfterFormCallback ()
+  {
+    return m_aAfterFormCallback;
+  }
+
+  /**
+   * Set the callback providing the node to be added directly after the input
+   * form, e.g. for custom advertisement.
+   *
+   * @param aAfterFormCallback
+   *        The callback to use. May be <code>null</code>.
+   * @return this for chaining
+   * @since 0.12.2
+   */
+  @NonNull
+  public final PagePublicToolsParticipantInformation setAfterFormCallback (@Nullable final IWebPageNodeCallback aAfterFormCallback)
+  {
+    m_aAfterFormCallback = aAfterFormCallback;
+    return this;
   }
 
   @Nullable
@@ -1902,6 +1959,9 @@ public class PagePublicToolsParticipantInformation extends AbstractAppWebPage
 
     if (bShowInput)
     {
+      if (m_aBeforeFormCallback != null)
+        aNodeList.addChild (m_aBeforeFormCallback.getNode (aWPEC));
+
       final BootstrapForm aForm = aNodeList.addAndReturnChild (getUIHandler ().createFormSelf (aWPEC)
                                                                               .setMethod (EHCFormMethod.GET)
                                                                               .setLeft (BootstrapGridSpec.builder ()
@@ -1987,6 +2047,9 @@ public class PagePublicToolsParticipantInformation extends AbstractAppWebPage
       final BootstrapButtonToolbar aToolbar = aForm.addAndReturnChild (new BootstrapButtonToolbar (aWPEC));
       aToolbar.addHiddenField (CPageParam.PARAM_ACTION, CPageParam.ACTION_PERFORM);
       aToolbar.addSubmitButton ("Show details");
+
+      if (m_aAfterFormCallback != null)
+        aNodeList.addChild (m_aAfterFormCallback.getNode (aWPEC));
     }
   }
 }

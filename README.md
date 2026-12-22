@@ -43,6 +43,9 @@ Note: prior to v0.11.4 there was no dedicated BOM and `peppol-shared-ui-parent-p
 
 # News and Noteworthy
 
+v0.12.2 - work in progress
+* `PagePublicToolsParticipantInformation` has the new callbacks `setBeforeFormCallback` and `setAfterFormCallback` (interface `IWebPageNodeCallback`) to add custom content directly before and after the input form
+
 v0.12.1 - 2026-12-20
 * All modules except `peppol-shared-ui` and `peppol-shared-validation` require only Java 17 again.
   `peppol-shared-ui` and `peppol-shared-validation` still require at least Java 21
